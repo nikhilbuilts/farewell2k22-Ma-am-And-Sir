@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Seniors Farewell</title>
+
+    <!-- Elegant Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+        font-family: "Poppins", sans-serif;
+        background-color: #050505;
+        /* Animated Mesh Gradient Background */
+        background-image:
+          radial-gradient(
+            at 0% 0%,
+            rgba(122, 0, 255, 0.4) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 100%,
+            rgba(0, 229, 255, 0.3) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 0%,
+            rgba(255, 0, 128, 0.4) 0px,
+            transparent 50%
+          );
+        background-size: 200% 200%;
+        animation: bgShift 10s ease-in-out infinite alternate;
+        overflow-x: hidden;
+        perspective: 1000px;
+        position: relative;
+      }
+
+      /* Floating Background Particles */
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: white;
+        opacity: 0.3;
+        filter: blur(2px);
+        animation: floatUp 8s infinite ease-in-out alternate;
+      }
+      .p1 {
+        width: 10px;
+        height: 10px;
+        top: 20%;
+        left: 15%;
+        animation-duration: 6s;
+      }
+      .p2 {
+        width: 15px;
+        height: 15px;
+        top: 70%;
+        left: 10%;
+        animation-duration: 9s;
+      }
+      .p3 {
+        width: 8px;
+        height: 8px;
+        top: 40%;
+        right: 15%;
+        animation-duration: 7s;
+      }
+      .p4 {
+        width: 20px;
+        height: 20px;
+        top: 80%;
+        right: 20%;
+        animation-duration: 10s;
+      }
+
+      /* Floating Emojis Around the Card */
+      .floating-emoji {
+        position: absolute;
+        font-size: 26px;
+        opacity: 0;
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        z-index: 5;
+        pointer-events: none;
+        animation: driftEmojis 18s infinite ease-in-out alternate;
+      }
+
+      .e1 {
+        top: 15%;
+        left: 10%;
+        animation-duration: 16s;
+        animation-delay: -2s;
+        font-size: 32px;
+      }
+      .e2 {
+        top: 30%;
+        right: 8%;
+        animation-duration: 14s;
+        animation-delay: -5s;
+        font-size: 24px;
+      }
+      .e3 {
+        top: 55%;
+        left: 12%;
+        animation-duration: 19s;
+        animation-delay: -10s;
+        font-size: 28px;
+      }
+      .e4 {
+        top: 70%;
+        right: 15%;
+        animation-duration: 21s;
+        animation-delay: 0s;
+        font-size: 30px;
+      }
+      .e5 {
+        bottom: 15%;
+        left: 35%;
+        animation-duration: 15s;
+        animation-delay: -8s;
+        font-size: 22px;
+      }
+      .e6 {
+        top: 5%;
+        left: 50%;
+        animation-duration: 17s;
+        animation-delay: -1s;
+        font-size: 25px;
+      }
+      .e7 {
+        bottom: 25%;
+        right: 30%;
+        animation-duration: 13s;
+        animation-delay: -6s;
+        font-size: 29px;
+      }
+
+      /* Card Container */
+      .card-container {
+        width: 100%;
+        max-width: 480px;
+        margin: auto;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.1s ease;
+        z-index: 10;
+      }
+
+      /* Premium Inner Card Styling */
+      .card {
+        /* Upgraded Attractive Glassmorphic Gradient Background */
+        background:
+          linear-gradient(
+            145deg,
+            rgba(45, 25, 75, 0.75),
+            rgba(15, 10, 30, 0.85)
+          ),
+          radial-gradient(
+            circle at top left,
+            rgba(0, 229, 255, 0.2),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(255, 0, 128, 0.2),
+            transparent 40%
+          );
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        /* Enhanced border for glass effect */
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 35px;
+        padding: 45px 30px;
+        text-align: center;
+        position: relative;
+        box-shadow:
+          0 20px 40px rgba(0, 0, 0, 0.7),
+          inset 0 0 20px rgba(255, 255, 255, 0.05),
+          0 0 35px rgba(0, 229, 255, 0.25),
+          0 0 35px rgba(255, 0, 128, 0.25);
+        transform: translateZ(20px);
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transform: skewX(-25deg);
+        animation: shine 6s infinite;
+      }
+
+      .batch {
+        display: inline-block;
+        background: linear-gradient(90deg, #ff8a00, #e52e71);
+        color: white;
+        padding: 8px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        font-size: clamp(12px, 3vw, 14px);
+        box-shadow: 0 5px 15px rgba(229, 46, 113, 0.4);
+        transform: translateZ(30px);
+      }
+
+      .heart {
+        margin: 35px auto 15px;
+        width: 110px;
+        height: 110px;
+        background: linear-gradient(135deg, #ff007f, #7a00ff);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 55px;
+        box-shadow:
+          0 0 40px rgba(255, 0, 128, 0.6),
+          inset 0 0 20px rgba(255, 255, 255, 0.3);
+        animation: beat 1.5s infinite alternate;
+        transform: translateZ(40px);
+      }
+
+      .subtitle {
+        color: #00e5ff;
+        letter-spacing: 3px;
+        margin-top: 20px;
+        font-size: clamp(14px, 3vw, 16px);
+        text-transform: uppercase;
+        font-weight: 400;
+        transform: translateZ(30px);
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        color: #ffffff;
+        font-size: clamp(38px, 8vw, 52px);
+        margin-top: 5px;
+        line-height: 1.1;
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        transform: translateZ(50px);
+      }
+
+      /* Liquid Gradient Button */
+      .btn {
+        margin-top: 35px;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        color: white;
+        background: linear-gradient(90deg, #00d2ff, #3a7bd5, #00d2ff);
+        background-size: 200% auto;
+        box-shadow: 0 10px 25px rgba(0, 210, 255, 0.5);
+        transition: all 0.4s ease;
+        transform: translateZ(40px);
+      }
+
+      .btn:hover {
+        background-position: right center;
+        transform: translateZ(45px) scale(1.05);
+        box-shadow: 0 15px 35px rgba(0, 210, 255, 0.7);
+      }
+
+      .line {
+        width: 70px;
+        height: 4px;
+        margin: 35px auto 0;
+        border-radius: 10px;
+        background: linear-gradient(to right, #ff007f, #00e5ff);
+        transform: translateZ(20px);
+      }
+
+      /* Message Reveal Styles */
+      .message-wrapper {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: translateZ(30px);
+      }
+
+      .message-wrapper.open {
+        grid-template-rows: 1fr;
+      }
+
+      .message-content {
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 0.8s ease-out;
+      }
+
+      .message-wrapper.open .message-content {
+        opacity: 1;
+      }
+
+      .message-inner {
+        margin-top: 25px;
+        padding: 25px;
+        border-radius: 20px;
+        /* Upgraded inner background */
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #f1f1f1;
+        line-height: 1.7;
+        font-size: clamp(14px, 4vw, 15px);
+        font-weight: 300;
+        text-align: left;
+        box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05);
+      }
+
+      .message-inner strong {
+        color: #00e5ff;
+        font-weight: 600;
+        font-size: 16px;
+      }
+
+      .message-inner em {
+        color: #ffaa00;
+        display: block;
+        margin-top: 20px;
+        text-align: center;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      /* Animations */
+      @keyframes bgShift {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 100% 100%;
+        }
+      }
+
+      @keyframes beat {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+        }
+        100% {
+          transform: scale(1.1);
+          box-shadow:
+            0 0 60px rgba(255, 0, 128, 0.8),
+            inset 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+      }
+
+      @keyframes shine {
+        0% {
+          left: -100%;
+        }
+        20% {
+          left: 200%;
+        }
+        100% {
+          left: 200%;
+        }
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0px) translateX(0px);
+        }
+        100% {
+          transform: translateY(-30px) translateX(20px);
+        }
+      }
+
+      @keyframes driftEmojis {
+        0% {
+          opacity: 0;
+          transform: translate(0px, 0px) rotate(0deg);
+        }
+        10% {
+          opacity: 0.6;
+        }
+        33% {
+          transform: translate(-10px, -20px) rotate(5deg);
+        }
+        66% {
+          transform: translate(15px, -35px) rotate(-5deg);
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(0px, -50px) rotate(0deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+
+    <div class="floating-emoji e1">✨</div>
+    <div class="floating-emoji e2">🎓</div>
+    <div class="floating-emoji e3">🎉</div>
+    <div class="floating-emoji e4">☕</div>
+    <div class="floating-emoji e5">💻</div>
+    <div class="floating-emoji e6">💖</div>
+    <div class="floating-emoji e7">🌟</div>
+
+    <div class="card-container" id="tilt-card">
+      <div class="card">
+        <div class="batch">✨ BATCH OF 2K23 ✨</div>
+        <div class="heart">💖</div>
+        <div class="subtitle">A Special Message For</div>
+
+        <h1>Our Lovely<br />Seniors</h1>
+
+        <button class="btn" id="toggleBtn" onclick="openMessage()">
+          Open Message 💌
+        </button>
+
+        <div class="line"></div>
+
+        <div class="message-wrapper" id="messageWrapper">
+          <div class="message-content">
+            <div class="message-inner">
+              <strong>Dear Seniors (Batch 2K22), 🌸</strong>
+              <br /><br />
+              You guys did absolutely everything for us—from saving us from the
+              wrath of strict professors 😤 to sharing PYQs right before exams
+              📚. We will never forget those 2 AM trips to Peda Chowk only for
+              chai ☕✨, the proxy attendances you somehow managed for us 🤫,
+              and the times we blindly copy-pasted your lab codes 💻😂. College
+              just won't be the same without your classic
+              <em>"Tension mat le, ho jayega!"</em> 😎 before every tough viva.
+              <br /><br />
+              And how can we forget—after every fight or mess-up, you were
+              always the ones guiding us out of it 🥺. Even when we were in
+              tension, you somehow took more tension for us than we did! 🤯
+              Seriously, every single senior has done so much for us 🫶.
+              <br /><br />
+              Please don't ever think that we aren't attached to you or that we
+              won't miss you 🥺. If you are thinking like that, you are
+              completely wrong ❌. We never said things like "you are the best"
+              earlier because it never really hit us that you were actually
+              going somewhere 🛤️. But today, we got truly emotional thinking
+              about how we are going to pass our remaining days in college
+              without you all 😭💔.
+              <br /><br />
+              So today, we are confessing it: you are the best seniors 👑✨. And
+              this is not irony or sarcasm—this is a message straight from the
+              bottom of our hearts 💌.
+              <br /><br />
+              Sir/Ma'am, if we ever made any mistakes or annoyed you, please
+              don't take it seriously 😅—we were just learning from the best!
+              (And just so you know, this message is completely self-written,
+              not generated by any AI 🤖❌😉).
+              <br /><br />
+              Love you Ma'am and Sir! ❤️
+              <br />
+              <em
+                >With all our respect & love,<br />Your Juniors, Batch 2K23
+                💜</em
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openMessage() {
+        const wrapper = document.getElementById("messageWrapper");
+        const btn = document.getElementById("toggleBtn");
+        const cardContainer = document.getElementById("tilt-card");
+
+        // Expand the message
+        wrapper.classList.add("open");
+
+        // Smoothly fade out the button
+        btn.style.opacity = "0";
+        btn.style.transform = "translateZ(0) scale(0.8)";
+
+        // Wait for the button animation, then remove it and scroll the card into view
+        setTimeout(() => {
+          btn.style.display = "none";
+
+          // Ensure the fully expanded card comes into the viewport
+          cardContainer.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }, 350);
+      }
+
+      // 3D Tilt Effect on Desktop
+      const cardContainer = document.getElementById("tilt-card");
+
+      if (window.matchMedia("(hover: hover)").matches) {
+        cardContainer.addEventListener("mousemove", (e) => {
+          const rect = cardContainer.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = ((y - centerY) / centerY) * -10;
+          const rotateY = ((x - centerX) / centerX) * 10;
+
+          cardContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        cardContainer.addEventListener("mouseleave", () => {
+          cardContainer.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
